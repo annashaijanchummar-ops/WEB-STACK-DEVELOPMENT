@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Grand Palace Hotel",
+    "location": "New York",
+    "rooms": 120
+  },
+  {
+    "id": 2,
+    "name": "Ocean View Resort",
+    "location": "California",
+    "rooms": 80
+  },
+  {
+    "name": "UB City",
+    "location": "LA",
+    "rooms": "250",
+    "id": 3
+  }
+]

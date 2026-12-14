@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Booking Management</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fc;
+        padding: 0;
+        margin: 0;
+    }
+    header {
+        background: #2c3e50;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+    }
+    .container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    label {
+        font-weight: bold;
+        margin-top: 10px;
+        display: block;
+    }
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        background: #3498db;
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #2980b9;
+    }
+    #bookingList {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 8px;
+        background: #ecf0f1;
+    }
+    .booking-item {
+        padding: 10px;
+        background: #fff;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        border-left: 5px solid #3498db;
+    }
+</style>
+</head>
+<body>
+    <header>Hotel Booking Management</header>
+    <div class="container">
+        <label>Guest Name:</label>
+        <input type="text" id="guestName">
+
+        <label>Room Type:</label>
+        <select id="roomType">
+            <option value="Single">Single</option>
+            <option value="Double">Double</option>
+            <option value="Suite">Suite</option>
+        </select>
+
+        <label>Check-in Date:</label>
+        <input type="date" id="checkIn">
+
+        <label>Check-out Date:</label>
+        <input type="date" id="checkOut">
+
+        <button onclick="addBooking()">Book Now</button>
+
+        <div id="bookingList"></div>
+    </div>
+
+<script>
+function addBooking() {
+    const name = document.getElementById('guestName').value;
+    const room = document.getElementById('roomType').value;
+    const checkIn = document.getElementById('checkIn').value;
+    const checkOut = document.getElementById('checkOut').value;
+
+    if (name === '' || checkIn === '' || checkOut === '') {
+        alert('Please fill all fields!');
+        return;
+    }
+
+    const bookingDiv = document.createElement('div');
+    bookingDiv.className = 'booking-item';
+    bookingDiv.innerHTML = `<strong>${name}</strong> booked a <strong>${room}</strong><br>From: ${checkIn} To: ${checkOut}`;
+
+    document.getElementById('bookingList').appendChild(bookingDiv);
+
+    document.getElementById('guestName').value = '';
+    document.getElementById('checkIn').value = '';
+    document.getElementById('checkOut').value = '';
+}
+</script>
+</body>
+</html>

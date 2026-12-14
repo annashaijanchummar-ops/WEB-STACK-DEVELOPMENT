@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>LiveTopia Hotel</h1>
+
+  <div class="container">
+    <div class="hotel-list">
+      <h2>Available Hotels</h2>
+      <ul id="hotelList"></ul>
+    </div>
+
+    <div class="add-hotel">
+      <h2>Add New Hotel</h2>
+      <form id="hotelForm">
+        <input type="text" id="name" placeholder="Hotel Name" required />
+        <input type="text" id="location" placeholder="Location" required />
+        <input type="number" id="rooms" placeholder="No. of Rooms" required />
+        <button type="submit">Add Hotel</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const hotelList = document.getElementById("hotelList");
+    const form = document.getElementById("hotelForm");
+
+    // Fetch hotel data from server
+    async function loadHotels() {
+      const res = await fetch("/hotels");
+      const hotels = await res.json();
+      hotelList.innerHTML = hotels
+        .map(h => `<li><strong>${h.name}</strong> - ${h.location} (${h.rooms} rooms)</li>`)
+        .join("");
+    }
+
+    // Add new hotel
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const location = document.getElementById("location").value;
+      const rooms = document.getElementById("rooms").value;
+
+      await fetch("/hotels", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, location, rooms })
+      });
+
+      form.reset();
+      loadHotels(); // refresh list
+    });
+
+    loadHotels();
+  </script>
+</body>
+</html>

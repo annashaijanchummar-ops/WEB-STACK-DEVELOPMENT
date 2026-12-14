@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Booking & Registration Management</title>
+<style>
+    body {font-family: Arial, sans-serif; background: #eef2f8; margin:0; padding:0;}
+    header {background:#1e3c72; color:#fff; padding:20px; text-align:center; font-size:26px; font-weight:bold;}
+    .container {max-width:900px; margin:30px auto; background:#fff; padding:25px; border-radius:10px; box-shadow:0 5px 16px rgba(0,0,0,0.15);}   
+    h2 {margin-top:0; border-left:5px solid #1e3c72; padding-left:10px;}
+    label {display:block; margin-top:12px; font-weight:bold;}
+    input, select {width:100%; padding:10px; margin-top:5px; border-radius:5px; border:1px solid #ccc; font-size:16px;}
+    button {width:100%; background:#1e3c72; color:#fff; padding:12px; font-size:18px; border:none; border-radius:6px; margin-top:20px; cursor:pointer;} 
+    button:hover {background:#16345d;}
+    .section {margin-top:25px;}
+    .booking-item, .user-item {background:#f9fafc; border-left:5px solid #1e3c72; padding:10px; border-radius:6px; margin-top:10px;}
+    #stats {background:#dbe5ff; padding:15px; margin-top:20px; border-radius:8px;}
+    .stat {font-size:18px; margin:5px 0;}
+</style>
+</head>
+<body>
+<header>Hotel Booking & Registration System</header>
+<div class="container">
+
+    <!-- Registration Section -->
+    <div class="section">
+        <h2>Guest Registration</h2>
+        <label>Full Name:</label>
+        <input type="text" id="regName">
+        <label>Email:</label>
+        <input type="email" id="regEmail">
+        <button onclick="registerGuest()">Register Guest</button>
+        <div id="userList"></div>
+    </div>
+
+    <!-- Booking Section -->
+    <div class="section">
+        <h2>Book a Room</h2>
+        <label>Guest Name:</label>
+        <select id="guestSelect"></select>
+        <label>Room Type:</label>
+        <select id="roomType">
+            <option value="Single">Single</option>
+            <option value="Double">Double</option>
+            <option value="Suite">Suite</option>
+        </select>
+        <label>Check-In:</label>
+        <input type="date" id="checkIn">
+        <label>Check-Out:</label>
+        <input type="date" id="checkOut">
+        <button onclick="addBooking()">Confirm Booking</button>
+        <div id="bookingList"></div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="section">
+        <h2>Statistics</h2>
+        <div id="stats">
+            <div class="stat">Total Registered Guests: <span id="guestCount">0</span></div>
+            <div class="stat">Total Bookings: <span id="bookingCount">0</span></div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="section">
+        <h2>Guest Testimonials</h2>
+        <div id="testimonials">
+            <div class="testimonial-item">“Amazing service and comfortable rooms.” – Sarah</div>
+            <div class="testimonial-item">“A luxury experience within budget!” – Mark</div>
+            <div class="testimonial-item">“Highly recommend for family vacations.” – Priya</div>
+        </div>
+    </div>
+            <div class="stat">Total Bookings: <span id="bookingCount">0</span></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Gallery Section -->
+    <div class="section">
+        <h2>Hotel Gallery</h2>
+        <div id="gallery">
+            <img src="https://via.placeholder.com/200" class="gal-img">
+            <img src="https://via.placeholder.com/200" class="gal-img">
+            <img src="https://via.placeholder.com/200" class="gal-img">
+            <img src="https://via.placeholder.com/200" class="gal-img">
+        </div>
+    </div>
+
+<script>
+/* Gallery zoom effect */
+document.querySelectorAll('.gal-img').forEach(img => {
+    img.style.transition = '0.3s';
+    img.addEventListener('mouseover', ()=> img.style.transform='scale(1.1)');
+    img.addEventListener('mouseout', ()=> img.style.transform='scale(1)');
+});
+</script>
+</body>
+</html>
